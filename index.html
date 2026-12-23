@@ -315,6 +315,34 @@
             -webkit-backdrop-filter: blur(8px);
         }
 
+        /* Transmission Denied Shake Animation */
+        @keyframes modalShake {
+            0%, 100% { transform: translateX(0); }
+            15% { transform: translateX(-10px); }
+            30% { transform: translateX(10px); }
+            45% { transform: translateX(-8px); }
+            60% { transform: translateX(8px); }
+            75% { transform: translateX(-4px); }
+            90% { transform: translateX(4px); }
+        }
+        .shake-denied {
+            animation: modalShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+        }
+
+        /* Workshop Ticker Marquee */
+        @keyframes workshopMarquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .workshop-ticker-track {
+            display: flex;
+            width: max-content;
+            animation: workshopMarquee 34s linear infinite;
+        }
+        .workshop-ticker-track:hover {
+            animation-play-state: paused;
+        }
+
         /* Prevent horizontal overflow and improve mobile touch scaling */
         html, body {
             max-width: 100vw;
@@ -437,6 +465,22 @@
         </div>
     </div>
 
+    <!-- #3 Live "Elves Watching" / Workshop Ticker -->
+    <div id="workshop-ticker" class="no-print relative z-20 bg-cranberry/90 border-b border-gold/40 text-parchment text-[11px] sm:text-xs font-medium overflow-hidden py-1.5">
+        <div class="workshop-ticker-track whitespace-nowrap flex items-center gap-10">
+            <span class="inline-flex items-center gap-2"><strong class="text-goldLight font-display uppercase tracking-wider">✦ Live Workshop Feed:</strong> Biscuit shortage in Toy Wing B — emergency ginger nut drop en route!</span>
+            <span>🦌 Rudolph caught practising loop-the-loops over the Candy Cane Silo</span>
+            <span>✨ Reminder: Please stop feeding the Yeti glitter</span>
+            <span>🎁 Ribbon-tying team ahead of schedule by 14,000 bows</span>
+            <span>🍪 Mince pie quality control: 100% delicious</span>
+            <span class="inline-flex items-center gap-2"><strong class="text-goldLight font-display uppercase tracking-wider">✦ Live Workshop Feed:</strong> Biscuit shortage in Toy Wing B — emergency ginger nut drop en route!</span>
+            <span>🦌 Rudolph caught practising loop-the-loops over the Candy Cane Silo</span>
+            <span>✨ Reminder: Please stop feeding the Yeti glitter</span>
+            <span>🎁 Ribbon-tying team ahead of schedule by 14,000 bows</span>
+            <span>🍪 Mince pie quality control: 100% delicious</span>
+        </div>
+    </div>
+
     <!-- Top Live North Pole Countdown & Sleigh Telemetry Ticker -->
     <div id="telemetry-bar" class="relative z-20 bg-midnight/80 backdrop-blur-md border-b border-gold/25 text-[11px] sm:text-xs text-parchment/90">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
@@ -532,6 +576,18 @@
                 <span>❄️ Workshop Snow: <strong class="text-auroraCyan">4.2 ft</strong></span>
                 <span class="text-gold/40">•</span>
                 <span>🧝 Elves On Duty: <strong class="text-auroraEmerald">1,420</strong></span>
+            </div>
+
+            <!-- #5 Pretend North Pole Weather Widget -->
+            <div class="mt-3 flex justify-center">
+                <div class="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-1.5 rounded-xl bg-midnight/75 border border-auroraCyan/40 text-[11px] sm:text-xs text-parchment/90 shadow-lg">
+                    <span class="font-display font-bold text-auroraCyan uppercase tracking-wider">🌡️ North Pole Weather</span>
+                    <span class="font-mono font-bold text-white">-18°C</span>
+                    <span class="text-gold/40">•</span>
+                    <span>Heavy Glitter Snow</span>
+                    <span class="text-gold/40">•</span>
+                    <span>Winds: <strong class="text-auroraEmerald">Reindeer-Friendly</strong></span>
+                </div>
             </div>
         </header>
 
@@ -780,6 +836,20 @@
                     </div>
                 </div>
 
+                <!-- #7 Gift Wrapping / Coal Polishing Progress Bar -->
+                <div class="bg-white/75 rounded-xl p-3.5 border border-amber-900/10">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <span id="modal-wrap-label" class="text-[11px] font-display font-bold uppercase tracking-wider text-forest">
+                            🎁 Gift Wrapping Progress
+                        </span>
+                        <span id="modal-wrap-percent" class="text-xs font-mono font-bold text-midnight">100%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-parchmentDark rounded-full overflow-hidden border border-gold/30">
+                        <div id="modal-wrap-bar" class="h-full rounded-full bg-gradient-to-r from-forest via-emerald-400 to-gold transition-all duration-1000 ease-out" style="width: 0%;"></div>
+                    </div>
+                    <p id="modal-wrap-note" class="text-[11px] text-slate-600 mt-1.5 italic"></p>
+                </div>
+
                 <!-- Key Registry Metadata Grid -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div class="bg-white/80 rounded-xl p-3.5 border border-amber-900/10">
@@ -835,6 +905,12 @@
                         <p class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Head of Operations, North Pole Registry</p>
                     </div>
                     <div class="no-print flex flex-wrap items-center gap-2">
+                        <button id="appeal-mrs-claus-btn" type="button" class="hidden inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-cranberry text-white text-xs sm:text-sm font-semibold hover:bg-red-800 shadow transition">
+                            🤶 Appeal to Mrs Claus
+                        </button>
+                        <button id="message-santa-btn" type="button" class="hidden inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-forest text-white text-xs sm:text-sm font-semibold hover:bg-emerald-800 shadow transition">
+                            🎅 Message Santa
+                        </button>
                         <button id="print-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-midnight text-goldLight text-xs sm:text-sm font-semibold hover:bg-pine shadow transition">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
@@ -848,6 +924,41 @@
                 </div>
             </div>
         </div>
+    </div>
+
+    <!-- #6 Mrs Claus / Santa Live Chat Widget (Bottom Right) -->
+    <div id="mrs-claus-chat" class="no-print hidden fixed bottom-4 right-4 z-[75] w-[calc(100vw-2rem)] max-w-sm rounded-2xl overflow-hidden shadow-[0_18px_50px_rgba(0,0,0,0.65)] border-2 border-gold/60 bg-parchment flex flex-col">
+        <div id="chat-header" class="bg-cranberry text-parchment px-4 py-3 flex items-center justify-between border-b border-gold/40 transition-colors">
+            <div class="flex items-center gap-2.5">
+                <div id="chat-avatar" class="w-9 h-9 rounded-full bg-white/15 border border-goldLight/60 flex items-center justify-center text-lg">🤶</div>
+                <div>
+                    <p id="chat-title" class="font-display text-xs font-bold tracking-wider text-goldLight">Mrs Claus Live Helpdesk</p>
+                    <p class="text-[10px] text-parchment/85 flex items-center gap-1">
+                        <span id="mrs-claus-status-dot" class="w-1.5 h-1.5 rounded-full bg-auroraEmerald animate-pulse"></span>
+                        <span id="mrs-claus-status-text">Online from the North Pole Kitchen</span>
+                    </p>
+                </div>
+            </div>
+            <button id="close-mrs-claus-chat" type="button" class="p-1.5 rounded-full hover:bg-white/15 text-parchment transition" aria-label="Close chat">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+        <div id="mrs-claus-messages" class="p-4 space-y-3 max-h-64 overflow-y-auto custom-scrollbar text-xs sm:text-sm bg-parchment">
+            <!-- Messages populated dynamically -->
+        </div>
+        <form id="mrs-claus-form" class="p-2.5 bg-parchmentDark/60 border-t border-amber-900/10 flex gap-2">
+            <input
+                id="mrs-claus-input"
+                type="text"
+                placeholder="Reply to Mrs Claus..."
+                class="flex-1 px-3 py-2 rounded-lg bg-white border border-gold/40 text-xs text-slate-800 outline-none focus:border-gold"
+            >
+            <button id="chat-send-btn" type="submit" class="px-3 py-2 rounded-lg bg-cranberry text-white text-xs font-semibold hover:bg-red-800 transition">
+                Send
+            </button>
+        </form>
     </div>
 
     <script>
@@ -1606,6 +1717,7 @@
 
         function revealProfileModal(record) {
             const isNice = record.status === 'NICE';
+            window.currentModalRecordStatus = record.status;
 
             document.getElementById('modal-case-id').textContent = record.id;
             document.getElementById('modal-name').textContent = record.name;
@@ -1687,15 +1799,57 @@
                 `Last verified by ${record.officer} • ${todayFormatted} (Checked Twice)`;
 
             // Reset Aurora Link note box
-            const noteInput = document.getElementById('santa-note-input');
-            const noteStatus = document.getElementById('santa-note-status');
-            if (noteInput) noteInput.value = '';
-            if (noteStatus) noteStatus.classList.add('hidden');
+            const santaNoteStatus = document.getElementById('santa-note-status');
+            const santaNoteInput = document.getElementById('santa-note-input');
+            if (santaNoteStatus) santaNoteStatus.classList.add('hidden');
+            if (santaNoteInput) santaNoteInput.value = '';
+
+            // Show "Appeal to Mrs Claus" on Naughty List, "Message Santa" on Nice List
+            const appealBtn = document.getElementById('appeal-mrs-claus-btn');
+            const messageSantaBtn = document.getElementById('message-santa-btn');
+            if (appealBtn) {
+                appealBtn.classList.toggle('hidden', isNice);
+                appealBtn.dataset.recordName = record.name;
+            }
+            if (messageSantaBtn) {
+                messageSantaBtn.classList.toggle('hidden', !isNice);
+                messageSantaBtn.dataset.recordName = record.name;
+            }
 
             modal.classList.remove('hidden');
             document.body.classList.add('overflow-hidden');
 
             // Animate bar fill after modal paints
+            const wrapLabel = document.getElementById('modal-wrap-label');
+            const wrapPercent = document.getElementById('modal-wrap-percent');
+            const wrapBar = document.getElementById('modal-wrap-bar');
+            const wrapNote = document.getElementById('modal-wrap-note');
+            if (isNice) {
+                const pct = record.featured ? 100 : 94;
+                wrapLabel.textContent = '🎁 Gift Wrapping Progress';
+                wrapLabel.className = 'text-[11px] font-display font-bold uppercase tracking-wider text-forest';
+                wrapPercent.textContent = `${pct}%`;
+                wrapBar.className = 'h-full rounded-full bg-gradient-to-r from-forest via-emerald-400 to-gold transition-all duration-1000 ease-out';
+                wrapNote.textContent = pct === 100
+                    ? `Wrapping: 100% Complete — Bow added by ${record.officer}`
+                    : `Wrapping: ${pct}% Complete — Final glitter ribbon pending`;
+                wrapBar.style.width = '0%';
+                requestAnimationFrame(() => {
+                    setTimeout(() => { wrapBar.style.width = `${pct}%`; }, 180);
+                });
+            } else {
+                const pct = 85;
+                wrapLabel.textContent = '🪨 Coal Polishing Progress';
+                wrapLabel.className = 'text-[11px] font-display font-bold uppercase tracking-wider text-cranberry';
+                wrapPercent.textContent = `${pct}%`;
+                wrapBar.className = 'h-full rounded-full bg-gradient-to-r from-cranberry via-red-600 to-amber-500 transition-all duration-1000 ease-out';
+                wrapNote.textContent = `Coal Polishing: ${pct}% Complete — Extra-shiny lumps assigned by ${record.officer}`;
+                wrapBar.style.width = '0%';
+                requestAnimationFrame(() => {
+                    setTimeout(() => { wrapBar.style.width = `${pct}%`; }, 180);
+                });
+            }
+
             requestAnimationFrame(() => {
                 setTimeout(() => {
                     scoreBar.style.width = `${record.score}%`;
@@ -1721,25 +1875,185 @@
         modal.addEventListener('click', (e) => {
             if (e.target === modal) closeProfileModal();
         });
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeProfileModal();
-        });
-        document.getElementById('print-btn').addEventListener('click', () => window.print());
 
-        // Send a Note to Santa (Aurora Link) Form Handler
+        // Original "Send a Note to Santa (via Aurora Link)" form handler
         const santaNoteForm = document.getElementById('santa-note-form');
         const santaNoteInput = document.getElementById('santa-note-input');
         const santaNoteStatus = document.getElementById('santa-note-status');
+        const profileModalCard = document.getElementById('profile-modal-card');
         if (santaNoteForm) {
             santaNoteForm.addEventListener('submit', (e) => {
                 e.preventDefault();
-                const text = santaNoteInput.value.trim();
-                if (!text) return;
-                santaNoteStatus.textContent = '✨ Transmitted via Aurora Link! Santa & the Elves have received your note.';
-                santaNoteStatus.classList.remove('hidden');
+                const note = santaNoteInput.value.trim();
+                if (!note) return;
+
+                if (window.currentModalRecordStatus === 'NAUGHTY') {
+                    santaNoteStatus.textContent = '🚫 Transmission Denied: Become nice to send a message!';
+                    santaNoteStatus.className = 'mt-2 text-xs font-bold text-cranberry';
+                    santaNoteStatus.classList.remove('hidden');
+                    if (profileModalCard) {
+                        profileModalCard.classList.remove('shake-denied');
+                        void profileModalCard.offsetWidth; // restart animation
+                        profileModalCard.classList.add('shake-denied');
+                    }
+                    playChimeNotes([220, 174.61], 0.4);
+                    return;
+                }
+
                 santaNoteInput.value = '';
+                santaNoteStatus.textContent = '✨ Transmitted via Aurora Link! Your note is on its way to the North Pole.';
+                santaNoteStatus.className = 'mt-2 text-xs font-semibold text-forest';
+                santaNoteStatus.classList.remove('hidden');
                 triggerSparkles(true);
-                playChimeNotes([659.25, 783.99, 1046.5], 0.55);
+                playChimeNotes([523.25, 659.25, 783.99, 1046.5], 0.55);
+            });
+        }
+
+        // #6 Mrs Claus & Santa Live Chat Widget
+        const mrsClausChat = document.getElementById('mrs-claus-chat');
+        const mrsClausMessages = document.getElementById('mrs-claus-messages');
+        const chatHeader = document.getElementById('chat-header');
+        const chatAvatar = document.getElementById('chat-avatar');
+        const chatTitle = document.getElementById('chat-title');
+        const chatSendBtn = document.getElementById('chat-send-btn');
+        const appealBtn = document.getElementById('appeal-mrs-claus-btn');
+        const messageSantaBtn = document.getElementById('message-santa-btn');
+        const closeChatBtn = document.getElementById('close-mrs-claus-chat');
+        const mrsClausForm = document.getElementById('mrs-claus-form');
+        const mrsClausInput = document.getElementById('mrs-claus-input');
+        const mrsClausStatusDot = document.getElementById('mrs-claus-status-dot');
+        const mrsClausStatusText = document.getElementById('mrs-claus-status-text');
+        let mrsClausOffline = false;
+        let currentChatMode = 'MRS_CLAUS'; // 'MRS_CLAUS' | 'SANTA'
+
+        function setMrsClausOnlineStatus(isOnline, customText = null) {
+            if (!mrsClausStatusDot || !mrsClausStatusText) return;
+            if (isOnline) {
+                mrsClausStatusDot.className = 'w-1.5 h-1.5 rounded-full bg-auroraEmerald animate-pulse';
+                mrsClausStatusText.textContent = customText || 'Online from the North Pole Kitchen';
+            } else {
+                mrsClausStatusDot.className = 'w-1.5 h-1.5 rounded-full bg-red-400';
+                mrsClausStatusText.textContent = customText || 'Offline — North Pole Kitchen';
+            }
+        }
+
+        function configureChatAppearance(mode) {
+            currentChatMode = mode;
+            if (mode === 'SANTA') {
+                chatHeader.className = 'bg-forest text-parchment px-4 py-3 flex items-center justify-between border-b border-gold/40 transition-colors';
+                chatAvatar.textContent = '🎅';
+                chatTitle.textContent = "Santa's Sleigh Direct Line";
+                chatSendBtn.className = 'px-3 py-2 rounded-lg bg-forest text-white text-xs font-semibold hover:bg-emerald-800 transition';
+                mrsClausInput.placeholder = 'Leave a message for Santa...';
+            } else {
+                chatHeader.className = 'bg-cranberry text-parchment px-4 py-3 flex items-center justify-between border-b border-gold/40 transition-colors';
+                chatAvatar.textContent = '🤶';
+                chatTitle.textContent = 'Mrs Claus Live Helpdesk';
+                chatSendBtn.className = 'px-3 py-2 rounded-lg bg-cranberry text-white text-xs font-semibold hover:bg-red-800 transition';
+                mrsClausInput.placeholder = 'Reply to Mrs Claus...';
+            }
+        }
+
+        const GENERIC_MRS_CLAUS_REPLIES = [
+            "Hmm… I've checked with the Head Elf. Try going to bed on time for three nights straight and we'll reconsider! 🍪",
+            "Oh bless! I'll put a good word in with Santa over mince pies tonight — no promises though! 🎄",
+            "Appeal received! Keep up the festive cheer and maybe leave an extra carrot for Rudolph. 🥕"
+        ];
+
+        function appendChatMessage(sender, text, isTyping = false) {
+            const bubble = document.createElement('div');
+            if (sender === 'user') {
+                bubble.className = 'ml-8 p-2.5 rounded-2xl rounded-br-sm bg-pine text-parchment shadow-sm';
+            } else if (isTyping) {
+                bubble.className = 'mr-8 p-2.5 rounded-2xl rounded-bl-sm bg-white border border-amber-900/10 text-slate-500 italic animate-pulse';
+            } else {
+                bubble.className = 'mr-8 p-2.5 rounded-2xl rounded-bl-sm bg-white border border-gold/40 text-slate-800 shadow-sm';
+            }
+            bubble.textContent = text;
+            mrsClausMessages.appendChild(bubble);
+            mrsClausMessages.scrollTop = mrsClausMessages.scrollHeight;
+            return bubble;
+        }
+
+        if (appealBtn) {
+            appealBtn.addEventListener('click', () => {
+                const name = appealBtn.dataset.recordName || 'this child';
+                configureChatAppearance('MRS_CLAUS');
+                mrsClausOffline = false;
+                setMrsClausOnlineStatus(true);
+                mrsClausChat.classList.remove('hidden');
+                mrsClausMessages.innerHTML = '';
+                playChimeNotes([523.25, 659.25], 0.4);
+
+                appendChatMessage('user', `Please Mrs Claus, I'd like to appeal ${name}'s place on the Naughty List!`);
+
+                setTimeout(() => {
+                    const typingBubble = appendChatMessage('bot', 'Mrs Claus is typing...', true);
+                    setTimeout(() => {
+                        typingBubble.remove();
+                        const reply = name.toLowerCase().includes('mark richardson')
+                            ? "Oh dear… I've just checked Mark's file. Maybe after a week of no sofa naps, no lying about his age, and keeping the cheering down when Coventry City score! Until then, it's coal and a strong cup of tea. ☕🪨"
+                            : GENERIC_MRS_CLAUS_REPLIES[Math.floor(Math.random() * GENERIC_MRS_CLAUS_REPLIES.length)];
+                        appendChatMessage('bot', reply);
+                        playChimeNotes([659.25, 783.99, 1046.5], 0.5);
+                    }, 1600);
+                }, 400);
+            });
+        }
+
+        if (messageSantaBtn) {
+            messageSantaBtn.addEventListener('click', () => {
+                const name = messageSantaBtn.dataset.recordName || 'you';
+                configureChatAppearance('SANTA');
+                mrsClausOffline = true;
+                setMrsClausOnlineStatus(false, 'Offline — Preparing Sleigh for Takeoff');
+                mrsClausChat.classList.remove('hidden');
+                mrsClausMessages.innerHTML = '';
+                playChimeNotes([523.25, 659.25, 783.99], 0.45);
+
+                appendChatMessage('bot', `Ho ho ho! 🎅 Santa is currently offline preparing the sleigh and reindeer for tonight's journey around the world. Leave a message below from ${name} and an Elf will hand-deliver it to him before takeoff! ✨`);
+            });
+        }
+
+        if (closeChatBtn) {
+            closeChatBtn.addEventListener('click', () => {
+                mrsClausChat.classList.add('hidden');
+            });
+        }
+
+        if (mrsClausForm) {
+            mrsClausForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const msg = mrsClausInput.value.trim();
+                if (!msg) return;
+                appendChatMessage('user', msg);
+                mrsClausInput.value = '';
+
+                if (currentChatMode === 'SANTA') {
+                    setTimeout(() => {
+                        appendChatMessage('bot', "🎄 Received by the North Pole Post Room! Your message has been tucked onto Santa's sleigh clipboard and will be delivered to him before takeoff.");
+                        playChimeNotes([659.25, 783.99, 1046.5], 0.5);
+                    }, 500);
+                    return;
+                }
+
+                if (mrsClausOffline) {
+                    setTimeout(() => {
+                        appendChatMessage('bot', 'Mrs Claus is now offline.');
+                    }, 300);
+                    return;
+                }
+
+                setTimeout(() => {
+                    const typingBubble = appendChatMessage('bot', 'Mrs Claus is typing...', true);
+                    setTimeout(() => {
+                        typingBubble.remove();
+                        appendChatMessage('bot', "Duly noted! I'll slip a quick sticky note onto Santa's sleigh clipboard before takeoff. 🎄");
+                        mrsClausOffline = true;
+                        setMrsClausOnlineStatus(false);
+                        playChimeNotes([587.33, 880], 0.4);
+                    }, 1200);
+                }, 300);
             });
         }
 
