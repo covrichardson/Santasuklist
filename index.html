@@ -179,11 +179,7 @@
             background-size: 100% 100%, 100% 100%, 16px 16px;
         }
 
-        /* Table Row Golden Shimmer Sweep */
-        .registry-row {
-            position: relative;
-            transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
-        }
+        /* Magical Table Row Hover Sweep */
         .registry-row:hover {
             background: linear-gradient(90deg, rgba(254, 243, 199, 0.85) 0%, rgba(255, 251, 235, 0.96) 50%, rgba(254, 243, 199, 0.78) 100%);
             box-shadow: inset 3px 0 0 #d4a644, inset 0 1px 0 rgba(212, 166, 68, 0.25), inset 0 -1px 0 rgba(212, 166, 68, 0.25);
@@ -385,6 +381,56 @@
     <!-- Golden Fairy Dust Cursor Trail Canvas -->
     <canvas id="fairy-canvas" aria-hidden="true"></canvas>
 
+    <!-- Elf-Only Entrance Splash Screen (Password Protected: santa2026) -->
+    <div id="entrance-splash" class="no-print fixed inset-0 z-[80] flex items-center justify-center p-4 bg-midnight/95 backdrop-blur-xl transition-opacity duration-700">
+        <div class="glass-panel rounded-3xl p-7 sm:p-10 max-w-md w-full text-center border border-gold/40 shadow-[0_0_60px_rgba(212,166,68,0.22)]">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gold/15 border border-gold/50 flex items-center justify-center text-3xl north-star-float">
+                🔒
+            </div>
+            <p class="text-[11px] font-display font-bold uppercase tracking-widest text-goldLight mb-2">
+                ✦ North Pole Security Terminal ✦
+            </p>
+            <h2 class="font-decorative text-2xl sm:text-3xl font-bold gold-text-gradient mb-3">
+                Elf Clearance Required
+            </h2>
+            <p class="text-xs sm:text-sm text-parchment/80 mb-5 leading-relaxed">
+                Authorised personnel only. Enter your Elf Clearance passcode to unlock the 2026 UK Naughty &amp; Nice Registry via the Aurora Satellite Link.
+            </p>
+            <form id="vault-login-form" class="space-y-3">
+                <input
+                    id="vault-password-input"
+                    type="password"
+                    placeholder="Enter Elf Passcode..."
+                    autocomplete="off"
+                    class="w-full px-4 py-3 rounded-xl bg-parchment/95 border-2 border-gold/40 focus:border-goldLight focus:ring-2 focus:ring-goldLight/35 outline-none text-sm text-slate-900 placeholder-slate-500 text-center font-mono tracking-widest transition"
+                >
+                <p id="vault-password-error" class="hidden text-xs font-semibold text-red-300">
+                    ✗ Incorrect passcode. Try again, Elf!
+                </p>
+                <button
+                    id="enter-vault-btn"
+                    type="submit"
+                    class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-gold via-amber-400 to-gold text-midnight font-display font-bold text-xs sm:text-sm uppercase tracking-wider shadow-[0_0_25px_rgba(212,166,68,0.45)] hover:brightness-110 active:scale-95 transition"
+                >
+                    ✦ Access Registry (Level 4 Clearance) ✦
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Encrypted Vault Decryption Scan Overlay -->
+    <div id="vault-scan-overlay" class="no-print hidden fixed inset-0 z-[65] flex items-center justify-center p-4 bg-midnight/85 backdrop-blur-md">
+        <div class="glass-panel rounded-2xl px-7 py-6 text-center max-w-sm w-full border border-gold/50">
+            <div class="w-12 h-12 mx-auto mb-3 rounded-full border-4 border-gold/25 border-t-goldLight animate-spin"></div>
+            <p id="vault-scan-title" class="font-display text-sm font-bold text-goldLight tracking-wider uppercase mb-1">
+                Consulting the Great Scroll...
+            </p>
+            <p id="vault-scan-sub" class="text-xs text-parchment/75 font-mono">
+                Decrypting North Pole Vault Record
+            </p>
+        </div>
+    </div>
+
     <!-- Top Live North Pole Countdown & Sleigh Telemetry Ticker -->
     <div id="telemetry-bar" class="relative z-20 bg-midnight/80 backdrop-blur-md border-b border-gold/25 text-[11px] sm:text-xs text-parchment/90">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
@@ -469,6 +515,17 @@
                 <span>Checked Twice Status: <strong class="text-goldLight">Verified</strong></span>
                 <span>•</span>
                 <span>Reindeer Feed: <strong class="text-auroraEmerald">Extra Carrots</strong></span>
+            </div>
+
+            <!-- Reindeer Readiness Strip -->
+            <div class="mt-4 inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 px-4 py-2 rounded-full glass-panel text-[11px] sm:text-xs text-parchment/85">
+                <span>🦌 Rudolph's Nose: <strong class="text-red-300">98% Brightness</strong></span>
+                <span class="text-gold/40">•</span>
+                <span>☕ Hot Chocolate: <strong class="text-goldLight">68°C</strong></span>
+                <span class="text-gold/40">•</span>
+                <span>❄️ Workshop Snow: <strong class="text-auroraCyan">4.2 ft</strong></span>
+                <span class="text-gold/40">•</span>
+                <span>🧝 Elves On Duty: <strong class="text-auroraEmerald">1,420</strong></span>
             </div>
         </header>
 
@@ -740,6 +797,29 @@
                     <ul id="modal-logs" class="space-y-2.5">
                         <!-- Populated by JS -->
                     </ul>
+                    <p id="modal-audit-timestamp" class="mt-2.5 text-[11px] text-slate-500 italic"></p>
+                </div>
+
+                <!-- Interactive Send a Note to Santa / Elf Appeal Box -->
+                <div class="no-print bg-white/75 rounded-xl p-4 border border-gold/35">
+                    <p class="font-display text-[11px] font-bold uppercase tracking-wider text-midnight mb-2">
+                        ✉️ Send a Note to Santa (via Aurora Link)
+                    </p>
+                    <form id="santa-note-form" class="flex flex-col sm:flex-row gap-2">
+                        <input
+                            id="santa-note-input"
+                            type="text"
+                            placeholder="Write a quick wish or message to the North Pole..."
+                            class="flex-1 px-3 py-2 rounded-lg bg-parchment border border-gold/40 text-xs sm:text-sm text-slate-800 placeholder-slate-400 outline-none focus:border-gold"
+                        >
+                        <button
+                            type="submit"
+                            class="px-4 py-2 rounded-lg bg-pine text-goldLight text-xs font-semibold hover:bg-midnight transition shadow-sm shrink-0"
+                        >
+                            Transmit ✨
+                        </button>
+                    </form>
+                    <p id="santa-note-status" class="hidden mt-2 text-xs font-semibold text-forest"></p>
                 </div>
 
                 <!-- Signature Line for Print -->
@@ -972,26 +1052,48 @@
             }
         }
 
-        function playChimeNotes(notes, duration = 0.65) {
+        function playChimeNotes(notes, duration = 0.5) {
             if (!chimesEnabled) return;
             ensureAudio();
             if (!audioCtx) return;
 
             const now = audioCtx.currentTime;
-            notes.forEach((freq, idx) => {
+            notes.forEach((freq, i) => {
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
                 osc.type = 'sine';
-                osc.frequency.setValueAtTime(freq, now + idx * 0.09);
-
-                gain.gain.setValueAtTime(0.0001, now + idx * 0.09);
-                gain.gain.exponentialRampToValueAtTime(0.08, now + idx * 0.09 + 0.02);
-                gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.09 + duration);
-
+                osc.frequency.setValueAtTime(freq, now + i * 0.08);
+                gain.gain.setValueAtTime(0.0001, now + i * 0.08);
+                gain.gain.exponentialRampToValueAtTime(0.09, now + i * 0.08 + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.08 + duration);
                 osc.connect(gain);
                 gain.connect(audioCtx.destination);
-                osc.start(now + idx * 0.09);
-                osc.stop(now + idx * 0.09 + duration + 0.05);
+                osc.start(now + i * 0.08);
+                osc.stop(now + i * 0.08 + duration + 0.05);
+            });
+        }
+
+        // Elf-Only Entrance Splash Screen Handler (Password: santa2026)
+        const entranceSplash = document.getElementById('entrance-splash');
+        const vaultLoginForm = document.getElementById('vault-login-form');
+        const vaultPasswordInput = document.getElementById('vault-password-input');
+        const vaultPasswordError = document.getElementById('vault-password-error');
+        if (vaultLoginForm && entranceSplash) {
+            vaultLoginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (vaultPasswordInput.value.trim() === 'santa2026') {
+                    vaultPasswordError.classList.add('hidden');
+                    playChimeNotes([523.25, 659.25, 783.99, 1046.5], 0.65);
+                    entranceSplash.style.opacity = '0';
+                    setTimeout(() => {
+                        entranceSplash.classList.add('hidden');
+                    }, 650);
+                } else {
+                    vaultPasswordError.classList.remove('hidden');
+                    vaultPasswordInput.value = '';
+                    vaultPasswordInput.focus();
+                    playChimeNotes([293.66, 220], 0.35);
+                }
             });
         }
 
@@ -1426,6 +1528,9 @@
          * ===================================================================== */
         const modal = document.getElementById('profile-modal');
         const sparkleContainer = document.getElementById('sparkle-container');
+        const vaultScanOverlay = document.getElementById('vault-scan-overlay');
+        const vaultScanTitle = document.getElementById('vault-scan-title');
+        const vaultScanSub = document.getElementById('vault-scan-sub');
 
         function triggerSparkles(isNice = true) {
             sparkleContainer.innerHTML = '';
@@ -1443,6 +1548,20 @@
         }
 
         function openProfileModal(record) {
+            // Brief animated North Pole Vault decryption scan before opening the dossier
+            vaultScanTitle.textContent = record.featured
+                ? 'Unlocking Priority Gold Vault...'
+                : 'Consulting the Great Scroll...';
+            vaultScanSub.textContent = `Verifying ${record.id} • Aurora Satellite Link`;
+            vaultScanOverlay.classList.remove('hidden');
+
+            setTimeout(() => {
+                vaultScanOverlay.classList.add('hidden');
+                revealProfileModal(record);
+            }, 4200);
+        }
+
+        function revealProfileModal(record) {
             const isNice = record.status === 'NICE';
 
             document.getElementById('modal-case-id').textContent = record.id;
@@ -1515,6 +1634,21 @@
                 </li>
             `).join('');
 
+            // Live "Checked Twice" Audit Timestamp
+            const todayFormatted = new Date().toLocaleDateString('en-GB', {
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric'
+            });
+            document.getElementById('modal-audit-timestamp').textContent =
+                `Last verified by ${record.officer} • ${todayFormatted} (Checked Twice)`;
+
+            // Reset Aurora Link note box
+            const noteInput = document.getElementById('santa-note-input');
+            const noteStatus = document.getElementById('santa-note-status');
+            if (noteInput) noteInput.value = '';
+            if (noteStatus) noteStatus.classList.add('hidden');
+
             modal.classList.remove('hidden');
             document.body.classList.add('overflow-hidden');
 
@@ -1548,6 +1682,23 @@
             if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeProfileModal();
         });
         document.getElementById('print-btn').addEventListener('click', () => window.print());
+
+        // Send a Note to Santa (Aurora Link) Form Handler
+        const santaNoteForm = document.getElementById('santa-note-form');
+        const santaNoteInput = document.getElementById('santa-note-input');
+        const santaNoteStatus = document.getElementById('santa-note-status');
+        if (santaNoteForm) {
+            santaNoteForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const text = santaNoteInput.value.trim();
+                if (!text) return;
+                santaNoteStatus.textContent = '✨ Transmitted via Aurora Link! Santa & the Elves have received your note.';
+                santaNoteStatus.classList.remove('hidden');
+                santaNoteInput.value = '';
+                triggerSparkles(true);
+                playChimeNotes([659.25, 783.99, 1046.5], 0.55);
+            });
+        }
 
         // Initialise App
         updateSummaryStats();
