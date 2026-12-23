@@ -432,6 +432,14 @@
             </p>
             <form id="vault-login-form" class="space-y-3">
                 <input
+                    id="vault-username-input"
+                    type="text"
+                    value="gingernut.mcjingle@northpole.elf"
+                    readonly
+                    aria-label="Elf Username"
+                    class="w-full px-4 py-2.5 rounded-xl bg-parchment/80 border-2 border-gold/30 text-xs sm:text-sm text-slate-700 text-center font-mono tracking-wide outline-none cursor-default"
+                >
+                <input
                     id="vault-password-input"
                     type="password"
                     placeholder="Enter Elf Passcode..."
@@ -449,6 +457,30 @@
                     ✦ Access Registry (Level 4 Clearance) ✦
                 </button>
             </form>
+        </div>
+    </div>
+
+    <!-- 6-Second Elf Welcome Loading Splash Screen (Shown after password) -->
+    <div id="elf-welcome-splash" class="no-print hidden fixed inset-0 z-[79] flex items-center justify-center p-4 bg-midnight/95 backdrop-blur-xl transition-opacity duration-700">
+        <div class="glass-panel rounded-3xl p-7 sm:p-10 max-w-md w-full text-center border border-gold/40 shadow-[0_0_60px_rgba(212,166,68,0.25)]">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gold/15 border border-gold/50 flex items-center justify-center text-3xl north-star-float">
+                🧝
+            </div>
+            <p class="text-[11px] font-display font-bold uppercase tracking-widest text-goldLight mb-2">
+                ✦ Clearance Granted • Level 4 ✦
+            </p>
+            <h2 id="elf-welcome-title" class="font-decorative text-2xl sm:text-3xl font-bold gold-text-gradient mb-2">
+                Hello, Barnaby Sugarplum
+            </h2>
+            <p id="elf-welcome-id" class="font-mono text-xs sm:text-sm text-auroraEmerald font-bold tracking-wider mb-5">
+                Elf no. #23210
+            </p>
+            <p id="elf-welcome-status" class="text-xs sm:text-sm text-parchment/80 mb-4">
+                Connecting to the Great Scroll via Aurora Link...
+            </p>
+            <div class="w-full h-3 bg-midnight/80 rounded-full overflow-hidden border border-gold/40">
+                <div id="elf-welcome-bar" class="h-full rounded-full bg-gradient-to-r from-forest via-gold to-goldLight transition-all ease-linear" style="width: 0%; transition-duration: 6000ms;"></div>
+            </div>
         </div>
     </div>
 
@@ -878,8 +910,8 @@
 
                 <!-- Interactive Send a Note to Santa / Elf Appeal Box -->
                 <div class="no-print bg-white/75 rounded-xl p-4 border border-gold/35">
-                    <p class="font-display text-[11px] font-bold uppercase tracking-wider text-midnight mb-2">
-                        ✉️ Send a Note to Santa (via Aurora Link)
+                    <p id="santa-note-heading" class="font-display text-[11px] font-bold uppercase tracking-wider text-midnight mb-2">
+                        ✉️ Wish for Santa
                     </p>
                     <form id="santa-note-form" class="flex flex-col sm:flex-row gap-2">
                         <input
@@ -1195,16 +1227,59 @@
         const vaultLoginForm = document.getElementById('vault-login-form');
         const vaultPasswordInput = document.getElementById('vault-password-input');
         const vaultPasswordError = document.getElementById('vault-password-error');
+        const elfWelcomeSplash = document.getElementById('elf-welcome-splash');
+        const elfWelcomeTitle = document.getElementById('elf-welcome-title');
+        const elfWelcomeId = document.getElementById('elf-welcome-id');
+        const elfWelcomeBar = document.getElementById('elf-welcome-bar');
+        const elfWelcomeStatus = document.getElementById('elf-welcome-status');
+        const FUNNY_ELF_NAMES = [
+            'Barnaby Sugarplum',
+            'Pippin Tinseltoes',
+            'Gingernut McJingle',
+            'Twinkletoes Bramble',
+            'Sprout Mincepie',
+            'Fizzle Snowdrift'
+        ];
         if (vaultLoginForm && entranceSplash) {
             vaultLoginForm.addEventListener('submit', (e) => {
                 e.preventDefault();
                 if (vaultPasswordInput.value.trim() === 'santa2026') {
                     vaultPasswordError.classList.add('hidden');
                     playChimeNotes([523.25, 659.25, 783.99, 1046.5], 0.65);
+
+                    const elfName = 'Gingernut McJingle';
+                    if (elfWelcomeTitle) elfWelcomeTitle.textContent = `Hello, ${elfName}`;
+                    if (elfWelcomeId) elfWelcomeId.textContent = 'Elf no. #23210';
+                    if (elfWelcomeSplash) {
+                        elfWelcomeSplash.classList.remove('hidden');
+                        elfWelcomeSplash.style.opacity = '1';
+                        requestAnimationFrame(() => {
+                            if (elfWelcomeBar) elfWelcomeBar.style.width = '100%';
+                        });
+                    }
+
                     entranceSplash.style.opacity = '0';
                     setTimeout(() => {
                         entranceSplash.classList.add('hidden');
                     }, 650);
+
+                    const messages = [
+                        'Loading your nice & naughty records...',
+                        'Warming up the hot chocolate machine...',
+                        'Finalising Aurora Satellite sync...'
+                    ];
+                    setTimeout(() => { if (elfWelcomeStatus) elfWelcomeStatus.textContent = messages[0]; }, 1500);
+                    setTimeout(() => { if (elfWelcomeStatus) elfWelcomeStatus.textContent = messages[1]; }, 3200);
+                    setTimeout(() => { if (elfWelcomeStatus) elfWelcomeStatus.textContent = messages[2]; }, 4700);
+
+                    setTimeout(() => {
+                        if (elfWelcomeSplash) {
+                            elfWelcomeSplash.style.opacity = '0';
+                            setTimeout(() => {
+                                elfWelcomeSplash.classList.add('hidden');
+                            }, 650);
+                        }
+                    }, 6000);
                 } else {
                     vaultPasswordError.classList.remove('hidden');
                     vaultPasswordInput.value = '';
@@ -1799,6 +1874,10 @@
                 `Last verified by ${record.officer} • ${todayFormatted} (Checked Twice)`;
 
             // Reset Aurora Link note box
+            const santaNoteHeading = document.getElementById('santa-note-heading');
+            if (santaNoteHeading) {
+                santaNoteHeading.textContent = `✉️ ${record.name}'s Wish for Santa`;
+            }
             const santaNoteStatus = document.getElementById('santa-note-status');
             const santaNoteInput = document.getElementById('santa-note-input');
             if (santaNoteStatus) santaNoteStatus.classList.add('hidden');
@@ -1950,7 +2029,7 @@
                 chatAvatar.textContent = '🤶';
                 chatTitle.textContent = 'Mrs Claus Live Helpdesk';
                 chatSendBtn.className = 'px-3 py-2 rounded-lg bg-cranberry text-white text-xs font-semibold hover:bg-red-800 transition';
-                mrsClausInput.placeholder = 'Reply to Mrs Claus...';
+                mrsClausInput.placeholder = 'Reply as Elf Officer...';
             }
         }
 
@@ -1985,19 +2064,33 @@
                 mrsClausMessages.innerHTML = '';
                 playChimeNotes([523.25, 659.25], 0.4);
 
-                appendChatMessage('user', `Please Mrs Claus, I'd like to appeal ${name}'s place on the Naughty List!`);
+                appendChatMessage('user', `[Elf Dispatch] Hi Mrs Claus, I'm submitting an appeal on behalf of ${name} regarding their place on the Naughty List.`);
 
                 setTimeout(() => {
                     const typingBubble = appendChatMessage('bot', 'Mrs Claus is typing...', true);
                     setTimeout(() => {
                         typingBubble.remove();
                         const reply = name.toLowerCase().includes('mark richardson')
-                            ? "Oh dear… I've just checked Mark's file. Maybe after a week of no sofa naps, no lying about his age, and keeping the cheering down when Coventry City score! Until then, it's coal and a strong cup of tea. ☕🪨"
+                            ? "Oh dear… I've just checked Mark's file. Tell him maybe after a week of no sofa naps, no lying about his age, and keeping the cheering down when Coventry City score! Until then, it's coal and a strong cup of tea. ☕🪨"
                             : GENERIC_MRS_CLAUS_REPLIES[Math.floor(Math.random() * GENERIC_MRS_CLAUS_REPLIES.length)];
                         appendChatMessage('bot', reply);
                         playChimeNotes([659.25, 783.99, 1046.5], 0.5);
                     }, 1600);
                 }, 400);
+            });
+        }
+
+        if (messageSantaBtn) {
+            messageSantaBtn.addEventListener('click', () => {
+                const name = messageSantaBtn.dataset.recordName || 'you';
+                configureChatAppearance('SANTA');
+                mrsClausOffline = true;
+                setMrsClausOnlineStatus(false, 'Offline — Preparing Sleigh for Takeoff');
+                mrsClausChat.classList.remove('hidden');
+                mrsClausMessages.innerHTML = '';
+                playChimeNotes([523.25, 659.25, 783.99], 0.45);
+
+                appendChatMessage('bot', `Ho ho ho! 🎅 Santa is currently offline preparing the sleigh and reindeer for tonight's journey around the world. Log a message below as Elf Officer from ${name} and it will be tucked onto his clipboard before takeoff! ✨`);
             });
         }
 
@@ -2031,7 +2124,7 @@
 
                 if (currentChatMode === 'SANTA') {
                     setTimeout(() => {
-                        appendChatMessage('bot', "🎄 Received by the North Pole Post Room! Your message has been tucked onto Santa's sleigh clipboard and will be delivered to him before takeoff.");
+                        appendChatMessage('bot', "🎄 Logged via Elf Terminal! Your note has been tucked onto Santa's sleigh clipboard and will be delivered to him before takeoff.");
                         playChimeNotes([659.25, 783.99, 1046.5], 0.5);
                     }, 500);
                     return;
