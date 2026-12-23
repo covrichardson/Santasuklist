@@ -491,7 +491,7 @@
                     <input
                         type="text"
                         id="search-input"
-                        placeholder="Search the enchanted archive by name, city, postcode (e.g. CV6 4NZ), or Case ID..."
+                        placeholder="Search the enchanted archive by name..."
                         class="w-full pl-11 pr-10 py-3.5 rounded-xl bg-parchment/95 border-2 border-gold/35 focus:border-goldLight focus:ring-2 focus:ring-goldLight/35 outline-none text-sm sm:text-base text-slate-900 placeholder-slate-500 transition shadow-inner"
                         autocomplete="off"
                     >
@@ -665,6 +665,10 @@
                             <p id="modal-address" class="text-xs sm:text-sm font-medium text-slate-700 mt-1.5">
                                 Address details
                             </p>
+                            <div id="modal-redirect-notice" class="hidden mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-100/90 border border-gold/60 text-xs font-semibold text-amber-900 shadow-sm">
+                                <span>📬</span>
+                                <span id="modal-redirect-text">Redirect to: 2 Church Mews, Coventry, CV7 8QD</span>
+                            </div>
                         </div>
                     </div>
 
@@ -1010,15 +1014,18 @@
                 postcode: 'CV6 4NZ',
                 region: 'Coventry, West Midlands, UK',
                 address: '5 Dunlop Cl, Coventry CV6 4NZ',
+                redirectAddress: '2 Church Mews, Coventry, CV7 8QD',
                 status: 'NICE',
-                score: 98,
+                score: 93,
                 officer: 'Bernard Tinsel',
                 giftStatus: 'Priority Gold Sleigh Allocation — Wrapped & Ready',
                 stampText: 'Official\nVerified',
                 featured: true,
                 logs: [
+                    { date: '23 Dec', note: '⚠️ Marked down 5%: Needs to stop crying in the mornings. Improvements must be made next year.' },
                     { date: '18 Dec', note: 'Confirmed on the Official Gold Nice List after double-checking with the Head Elf.' },
-                    { date: '11 Dec', note: 'Consistently kind, helpful, and spreading brilliant Christmas cheer at home.' },
+                    { date: '18 Dec', note: 'Completed her last week at school before Christmas without crying!' },
+                    { date: '11 Dec', note: 'Recognised by the North Pole Scouts as an up and coming football superstar.' },
                     { date: '02 Dec', note: 'Passed the North Pole Kindness & Manners inspection with flying colours.' }
                 ]
             },
@@ -1029,6 +1036,7 @@
                 postcode: 'CV6 4NZ',
                 region: 'Coventry, West Midlands, UK',
                 address: '5 Dunlop Cl, Coventry CV6 4NZ',
+                redirectAddress: '2 Church Mews, Coventry, CV7 8QD',
                 status: 'NICE',
                 score: 97,
                 officer: 'Pippa Sugarplum',
@@ -1036,9 +1044,30 @@
                 stampText: 'Official\nVerified',
                 featured: true,
                 logs: [
+                    { date: '23 Dec', note: 'Completing all her chores.' },
                     { date: '19 Dec', note: 'Verified twice on the Official Nice List by the Coventry Sector Elf Office.' },
-                    { date: '12 Dec', note: 'Brilliant attitude, thoughtful to others, and top marks for festive spirit.' },
-                    { date: '04 Dec', note: 'Cleared for Santa’s Priority Sleigh Stop at 5 Dunlop Cl, Coventry.' }
+                    { date: '12 Dec', note: 'Started secondary school and settled in brilliantly!' },
+                    { date: '04 Dec', note: 'Achieved amazing results in her SATs — top marks from the Head Elf.' }
+                ]
+            },
+            {
+                id: 'NP-2026-0003',
+                name: 'Mark Richardson',
+                city: 'Coventry',
+                postcode: 'CV6 2AU',
+                region: 'Coundon, Coventry, West Midlands, UK',
+                address: '16 Overslade Crescent, Coundon, Coventry CV6 2AU',
+                status: 'NAUGHTY',
+                score: 18,
+                officer: 'Grumble Coalworthy',
+                giftStatus: 'Extra-Large Sack of Coal — Urgent Review',
+                stampText: 'Coal\nWatch',
+                featured: true,
+                logs: [
+                    { date: '23 Dec', note: 'Being a massive piss can!' },
+                    { date: '19 Dec', note: 'Noise complaints from his neighbours when Coventry City score a goal.' },
+                    { date: '14 Dec', note: 'Falling asleep during family visits.' },
+                    { date: '06 Dec', note: 'Falling asleep on the sofa.' }
                 ]
             }
         ];
@@ -1369,6 +1398,15 @@
             document.getElementById('modal-region').textContent = record.region;
             document.getElementById('modal-address').textContent = record.address;
             document.getElementById('modal-officer').textContent = record.officer;
+
+            const redirectNotice = document.getElementById('modal-redirect-notice');
+            const redirectText = document.getElementById('modal-redirect-text');
+            if (record.redirectAddress) {
+                redirectText.textContent = `Redirect to: ${record.redirectAddress}`;
+                redirectNotice.classList.remove('hidden');
+            } else {
+                redirectNotice.classList.add('hidden');
+            }
 
             const giftEl = document.getElementById('modal-gift-status');
             giftEl.textContent = record.giftStatus;
